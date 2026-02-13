@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>something</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+margin:0;
+background:#b30000;
+overflow:hidden;
+color:white;
+text-align:center;
+font-family:Arial;
+}
+
+.page{
+display:none;
+height:100vh;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+padding:20px;
+}
+
+.show{
+display:flex;
+}
+
+/* BIG envelope */
+.envelope{
+font-size:180px;
+cursor:pointer;
+transition:0.3s;
+}
+.envelope:hover{
+transform:scale(1.1);
+}
+
+button{
+padding:15px 35px;
+margin:10px;
+border:none;
+border-radius:30px;
+font-size:26px;
+cursor:pointer;
+}
+
+.fancy{
+font-family:'Dancing Script',cursive;
+font-size:55px;
+}
+
+/* floating animations */
+.float{
+position:absolute;
+animation:float 8s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(100vh);opacity:1;}
+100%{transform:translateY(-10vh);opacity:0;}
+}
+
+.flexRow{
+display:flex;
+align-items:center;
+gap:30px;
+flex-wrap:wrap;
+justify-content:center;
+}
+
+iframe{
+border-radius:20px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="page show" id="page1">
+
+<div class="envelope" onclick="nextPage(2)">💌</div>
+<h2>Tap the letter ❤️</h2>
+
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+
+<img src="https://media1.giphy.com/media/v1.Y2lkPTZjMDliOTUybDI1aWpkaWJoNml0MHhoNmgwNDUydGE4MHo3Y2QzNzN2bjRybGYyaSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/ytu2GUYbvhz7zShGwS/giphy.gif">
+
+<h1>Will You Be My Valentine? ❤️</h1>
+
+<div>
+<button id="yesBtn" onclick="nextPage(3)">YES ❤️</button>
+<button onclick="noPressed()">NO 😭</button>
+</div>
+
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="page3">
+
+<div class="flexRow">
+
+<div style="max-width:300px">
+
+<h2>🎵 OUR SONG BABYY</h2>
+
+<p>
+
+This song always makes me think about us.  
+It's crazy how music can hold memories and feelings,  
+and every time I hear this it reminds me of you,  
+our moments, our laughs, and everything we've built together ❤️
+
+</p>
+
+</div>
+
+<iframe width="350" height="200"
+src="https://youtu.be/Cx0xzO73Amo?si=BiVD6dX6dkVDOlgw"
+allowfullscreen></iframe>
+
+</div>
+
+<button onclick="nextPage(4)">Next ❤️</button>
+
+</div>
+
+<!-- PAGE 4 -->
+<div class="page" id="page4">
+
+<div class="fancy">❤️ My Lucretia ❤️</div>
+
+<p style="max-width:600px;font-size:20px">
+
+I honestly can't explain how grateful I am that you and I became closeee.  
+What we became was so unexpected but it was the best thing that happened to me and I’m so grateful to have a bestieee like you baby.  
+We grew closer in ways I never imagined, and every moment with you feels special and real.  
+You make my world brighter, happier and I love you more than words can fully hold and no matter how many ups and downs we go through you will always be my princess and I’ll always want it to be you.
+Thank you for being you, and being the one to make us happenn I love you❤️
+
+<br><br>
+
+224💕
+
+</p>
+
+</div>
+
+<script>
+
+/* page change */
+function nextPage(num){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('show'));
+document.getElementById("page"+num).classList.add('show');
+}
+
+/* yes grows if no clicked */
+
+// NO button runs away
+document.addEventListener("mousemove",(e)=>{
+
+let rect=noBtn.getBoundingClientRect();
+
+if(Math.abs(e.clientX-rect.left)<100){
+
+noBtn.style.left=Math.random()*80+"vw";
+noBtn.style.top=Math.random()*80+"vh";
+
+}
+
+});
+
+let size=26;
+function noPressed(){
+size+=12;
+document.getElementById("yesBtn").style.fontSize=size+"px";
+}
+
+/* hearts */
+setInterval(()=>{
+createFloat("❤️",25);
+},300000);
+
+/* roses */
+setInterval(()=>{
+createFloat("🌹",22);
+},600000);
+
+/* BIG spider lilies */
+setInterval(()=>{
+createFloat("🌺",30);
+},900000);
+
+function createFloat(symbol,size){
+let el=document.createElement("div");
+el.className="float";
+el.innerHTML=symbol;
+el.style.left=Math.random()*100+"vw";
+el.style.fontSize=size+"px";
+document.body.appendChild(el);
+setTimeout(()=>el.remove(),8000);
+}
+
+</script>
+
+</body>
+</html>
